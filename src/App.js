@@ -1,25 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { AuthProvider } from "./contexts/AuthContext";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+import { PropertyProvider } from "./contexts/PropertyContext";
+import HomePage from "./pages/HomePage"; // Correct import
+import LoginPage from "./pages/LoginPage"; // Correct import
+
+
+
+const App = () => (
+  <AuthProvider>
+    <PropertyProvider>
+      <Router>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<LoginPage />} />
+          {/* Add other routes here as needed */}
+        </Routes>
+      </Router>
+    </PropertyProvider>
+  </AuthProvider>
+);
 
 export default App;
